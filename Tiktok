@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok Video Viewer</title>
+<style>
+  body {
+    background-color: #111;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 20px;
+  }
+  input[type="text"] {
+    width: 90%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    margin-bottom: 10px;
+  }
+  button {
+    padding: 10px 20px;
+    background-color: #ff0050;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+  }
+  iframe {
+    width: 100%;
+    height: 400px;
+    border: none;
+    margin-top: 15px;
+  }
+</style>
+</head>
+<body>
+  <h2>TikTok Video Viewer</h2>
+  <p>Paste TikTok video URL below:</p>
+  <input type="text" id="videoUrl" placeholder="https://www.tiktok.com/@user/video/..." />
+  <button onclick="loadVideo()">View Video</button>
+  <div id="output"></div>
+
+  <script>
+    function loadVideo() {
+      const url = document.getElementById('videoUrl').value.trim();
+      const output = document.getElementById('output');
+
+      if (!url.includes('tiktok.com')) {
+        output.innerHTML = '<p style="color:red;">Please enter a valid TikTok URL.</p>';
+        return;
+      }
+
+      output.innerHTML = `
+        <p>Embedded TikTok video:</p>
+        <blockquote class="tiktok-embed" cite="${url}" data-video-id="">
+          <a href="${url}"></a>
+        </blockquote>
+        <script async src="https://www.tiktok.com/embed.js"></script>
+      `;
+    }
+  </script>
+</body>
+</html>
